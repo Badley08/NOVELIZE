@@ -55,7 +55,7 @@ jobs:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.NOVELIZE_BUILD_STORE_PASSWORD }}
           ANDROID_KEY_PASSWORD: ${{ secrets.NOVELIZE_BUILD_KEY_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.NOVELIZE_BUILD_KEY_ALIAS }}
-        run: ./gradlew --no-daemon assembleRelease
+        run: bash ./gradlew --no-daemon assembleRelease
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
