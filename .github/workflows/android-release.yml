@@ -31,10 +31,7 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
-          packages: 'platform-tools'
-
-      - name: Install Android API 37 preview platform
-        run: sdkmanager --channel=3 'platforms;android-37'
+          packages: 'platform-tools platforms;android-36'
 
       - name: Install web dependencies and build
         working-directory: app
