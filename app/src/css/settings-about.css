@@ -1,0 +1,71 @@
+.about-brand-card {
+  margin: 7px 0 16px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  border: 1px solid var(--app-border);
+  border-radius: 9px;
+  background: var(--app-surface);
+}
+
+.about-brand-card div {
+  display: grid;
+  gap: 5px;
+}
+
+.about-brand-card strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.about-brand-card span,
+.license-note {
+  color: var(--app-muted);
+  font-size: 9px;
+}
+
+.about-list {
+  border-top: 1px solid var(--app-border);
+}
+
+.about-list > div {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--app-border);
+  font-size: 9px;
+}
+
+.about-list > div > span {
+  color: var(--app-muted);
+}
+
+.about-list strong {
+  font-weight: 600;
+}
+
+.about-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent-light);
+  text-decoration: none;
+}
+
+.license-note {
+  margin: 13px 0 17px;
+  line-height: 1.7;
+}
+
+.tour-restart {
+  min-height: 35px;
+  font-size: 9px;
+}
+
+.app-footer {
+  color: var(--app-muted);
+}

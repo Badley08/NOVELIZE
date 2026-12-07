@@ -1,0 +1,116 @@
+:root {
+  font-family: Roboto, "Segoe UI", Arial, sans-serif;
+  color: #EDE9FE;
+  background: #0B0A12;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --accent: #6C5CE7;
+  --accent-light: #A29BFE;
+  --accent-dark: #4834D4;
+  --teal: #00CEC9;
+  --amber: #FFB142;
+  --coral: #FF7675;
+  --green: #2ED573;
+  --app-bg: #13111C;
+  --app-surface: #1E1B2E;
+  --app-raised: #2A2735;
+  --app-border: rgba(230, 225, 229, 0.1);
+  --app-ink: #EDE9FE;
+  --app-muted: #A7A2B5;
+  --reader-font-family: Georgia, "Times New Roman", serif;
+  --reader-font-size: 19px;
+  --reader-line-height: 1.65;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100%;
+  background: #0B0A12;
+}
+
+body {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  background: #0B0A12;
+}
+
+body,
+button,
+input,
+select {
+  font-family: Roboto, "Segoe UI", Arial, sans-serif;
+}
+
+button,
+input,
+select {
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent-light);
+  outline-offset: 3px;
+}
+
+a {
+  color: inherit;
+}
+
+.app-frame {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: var(--app-ink);
+  background:
+    radial-gradient(900px 420px at 12% -18%, rgba(108, 92, 231, .13), transparent 70%),
+    radial-gradient(780px 460px at 100% 42%, rgba(0, 206, 201, .035), transparent 72%),
+    var(--app-bg);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.app-frame[data-theme="light"] {
+  --app-bg: #F7F6FA;
+  --app-surface: #FFFFFF;
+  --app-raised: #E7E0EC;
+  --app-border: rgba(37, 31, 56, 0.12);
+  --app-ink: #211D2D;
+  --app-muted: #6D6879;
+}
+
+.app-frame[data-theme="sepia"] {
+  --app-bg: #F4ECD8;
+  --app-surface: #EFE6CE;
+  --app-raised: #EFE6CE;
+  --app-border: rgba(67, 52, 34, 0.15);
+  --app-ink: #433422;
+  --app-muted: #76664F;
+}
+
+.app-frame[data-theme="night"] {
+  --app-bg: #101013;
+  --app-surface: #1A1A20;
+  --app-raised: #1E1E22;
+  --app-border: rgba(228, 228, 231, 0.11);
+  --app-ink: #E4E4E7;
+  --app-muted: #A1A1AA;
+}

@@ -1,0 +1,224 @@
+.reader-frame {
+  display: flex;
+  flex-direction: column;
+}
+
+.reader-frame .sidebar {
+  position: sticky;
+}
+
+.reader-frame .brand {
+  margin-bottom: 0;
+}
+
+.reader-page {
+  --reader-paper: #13111C;
+  --reader-ink: #EDE9FE;
+  --reader-muted: #A7A2B5;
+  --reader-surface: #1E1B2E;
+  --reader-highlight: rgba(108, 92, 231, 0.3);
+  height: calc(100vh - 62px);
+  min-height: 560px;
+  margin: -30px calc(clamp(20px, 4vw, 42px) * -1) -28px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: var(--reader-ink);
+  background: var(--reader-paper);
+}
+
+.reader-page[data-theme="light"] {
+  --reader-paper: #FAFAF9;
+  --reader-ink: #1C1917;
+  --reader-muted: #766E68;
+  --reader-surface: #FFFFFF;
+  --reader-highlight: rgba(108, 92, 231, 0.18);
+}
+
+.reader-page[data-theme="sepia"] {
+  --reader-paper: #F4ECD8;
+  --reader-ink: #433422;
+  --reader-muted: #76664F;
+  --reader-surface: #EFE6CE;
+  --reader-highlight: rgba(212, 163, 115, 0.3);
+}
+
+.reader-page[data-theme="night"] {
+  --reader-paper: #121214;
+  --reader-ink: #E4E4E7;
+  --reader-muted: #A1A1AA;
+  --reader-surface: #1E1E22;
+  --reader-highlight: rgba(108, 92, 231, 0.28);
+}
+
+.reader-topbar {
+  min-height: 62px;
+  padding: 0 clamp(15px, 4vw, 43px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 0 0 auto;
+  border-bottom: 1px solid color-mix(in srgb, var(--reader-ink) 9%, transparent);
+  background: color-mix(in srgb, var(--reader-surface) 82%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  backdrop-filter: blur(14px) saturate(135%);
+}
+
+.reader-back {
+  color: var(--reader-ink);
+}
+
+.reader-book-title {
+  min-width: 0;
+  margin-right: auto;
+  display: grid;
+  gap: 3px;
+}
+
+.reader-book-title strong {
+  overflow: hidden;
+  color: var(--reader-ink);
+  font-size: 11px;
+  font-weight: 680;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reader-book-title span {
+  overflow: hidden;
+  color: var(--reader-muted);
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reader-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.reader-tool-button {
+  color: var(--reader-muted);
+}
+
+.mode-control {
+  margin-right: 4px;
+  padding: 2px;
+  display: flex;
+  border: 1px solid color-mix(in srgb, var(--reader-ink) 13%, transparent);
+  border-radius: 7px;
+}
+
+.mode-control button {
+  width: 29px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  color: var(--reader-muted);
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+}
+
+.mode-control button.active {
+  color: #fff;
+  background: var(--accent);
+}
+
+.reader-progress-line {
+  height: 2px;
+  flex: 0 0 auto;
+  background: color-mix(in srgb, var(--reader-ink) 12%, transparent);
+}
+
+.reader-progress-line span {
+  height: 100%;
+  display: block;
+  background: var(--accent);
+  transition: width 280ms ease;
+}
+
+.reader-controls {
+  min-height: 46px;
+  padding: 0 clamp(15px, 4vw, 43px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 0 0 auto;
+}
+
+.chapter-picker-wrap {
+  position: relative;
+}
+
+.chapter-picker {
+  max-width: min(48vw, 390px);
+  min-height: 30px;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  overflow: hidden;
+  color: var(--reader-muted);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  font-size: 9px;
+}
+
+.chapter-picker:hover {
+  color: var(--reader-ink);
+  border-color: color-mix(in srgb, var(--reader-ink) 12%, transparent);
+}
+
+.chapter-picker span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chapter-select {
+  position: absolute;
+  z-index: 4;
+  top: 35px;
+  left: 0;
+  width: min(310px, 80vw);
+  max-height: 260px;
+  padding: 8px;
+  color: var(--app-ink);
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
+  background: var(--app-surface);
+  font-size: 10px;
+}
+
+.reader-counter {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--reader-muted);
+  font-size: 9px;
+}
+
+.reader-counter .icon-button {
+  width: 28px;
+  height: 28px;
+  color: var(--reader-muted);
+}
+
+.reader-stage {
+  min-height: 0;
+  padding: 15px clamp(16px, 5vw, 66px) 25px;
+  display: flex;
+  justify-content: center;
+  flex: 1;
+  overflow: auto;
+  perspective: 1300px;
+  overscroll-behavior: contain;
+  scrollbar-color: color-mix(in srgb, var(--reader-ink) 18%, transparent) transparent;
+}
+
+.reader-pages-mode .reader-stage {
+  align-items: center;
+}

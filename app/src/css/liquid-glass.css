@@ -1,0 +1,262 @@
+/* ===== NoveLize Liquid Glass — Inspired by LocalBeat Physical Glass Material ===== */
+
+/* Hide scrollbars cleanly across the app while keeping smooth scroll */
+html,
+body,
+.settings-nav,
+.reader-stage,
+.page-content {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+.settings-nav::-webkit-scrollbar,
+.reader-stage::-webkit-scrollbar,
+.page-content::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden !important;
+}
+
+.app-frame,
+.main-column,
+.page-content {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+/* Deep Ambient Aurora Backdrop so Liquid Glass visibly refracts rich moving light */
+:root[data-ui="liquid-glass"] .app-frame {
+  position: relative;
+  background:
+    radial-gradient(circle at 8% 10%, color-mix(in srgb, var(--accent) 34%, transparent) 0%, transparent 45%),
+    radial-gradient(circle at 92% 14%, rgba(0, 206, 201, 0.26) 0%, transparent 44%),
+    radial-gradient(circle at 82% 88%, rgba(162, 155, 254, 0.25) 0%, transparent 48%),
+    radial-gradient(circle at 20% 78%, rgba(56, 163, 255, 0.16) 0%, transparent 46%),
+    var(--app-bg, #06050b);
+}
+
+/* Physical Liquid Glass Material: mask-composite specular rim + radial luster + deep blur */
+:root[data-ui="liquid-glass"] .sidebar,
+:root[data-ui="liquid-glass"] .mobile-bottom-nav,
+:root[data-ui="liquid-glass"] .book-card,
+:root[data-ui="liquid-glass"] .toolbar,
+:root[data-ui="liquid-glass"] .dashboard-card,
+:root[data-ui="liquid-glass"] .settings-panel,
+:root[data-ui="liquid-glass"] .reader-topbar,
+:root[data-ui="liquid-glass"] .reader-controls,
+:root[data-ui="liquid-glass"] .reader-bottom,
+:root[data-ui="liquid-glass"] .glass-panel,
+:root[data-ui="liquid-glass"] .dialog-card,
+:root[data-ui="liquid-glass"] .toast-banner,
+:root[data-ui="liquid-glass"] .empty-library,
+:root[data-ui="liquid-glass"] .privacy-note {
+  position: relative;
+  background: linear-gradient(148deg, rgba(255, 255, 255, 0.125), rgba(255, 255, 255, 0.038) 55%, rgba(255, 255, 255, 0.065));
+  -webkit-backdrop-filter: blur(36px) saturate(225%) contrast(106%);
+  backdrop-filter: blur(36px) saturate(225%) contrast(106%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -14px 28px rgba(255, 255, 255, 0.045),
+    inset 0 0 22px rgba(255, 255, 255, 0.04),
+    0 20px 48px rgba(0, 0, 0, 0.46);
+}
+
+/* Mobile strict width containment so nothing ever overflows horizontally */
+.library-page,
+.settings-page,
+.page-heading,
+.reading-dashboard,
+.dashboard-card,
+.library-toolbar,
+.book-grid,
+.book-card,
+.book-card-body,
+.book-title-block,
+.privacy-banner {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.library-page,
+.settings-page,
+.reading-dashboard,
+.book-card {
+  overflow-x: hidden;
+}
+
+.page-heading > div {
+  min-width: 0;
+  flex: 1;
+}
+
+:root[data-ui="liquid-glass"] .book-card::before,
+:root[data-ui="liquid-glass"] .dashboard-card::before,
+:root[data-ui="liquid-glass"] .glass-panel::before,
+:root[data-ui="liquid-glass"] .dialog-card::before,
+:root[data-ui="liquid-glass"] .sidebar::before,
+:root[data-ui="liquid-glass"] .mobile-bottom-nav::before,
+:root[data-ui="liquid-glass"] .reader-topbar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.56), rgba(255, 255, 255, 0.05) 34%, rgba(255, 255, 255, 0.02) 66%, rgba(255, 255, 255, 0.36));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+:root[data-ui="liquid-glass"] .book-card::after,
+:root[data-ui="liquid-glass"] .dashboard-card::after,
+:root[data-ui="liquid-glass"] .glass-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(120% 90% at 15% -20%, rgba(255, 255, 255, 0.18), transparent 55%);
+}
+
+:root[data-ui="liquid-glass"][data-theme="light"] .sidebar,
+:root[data-ui="liquid-glass"][data-theme="light"] .mobile-bottom-nav,
+:root[data-ui="liquid-glass"][data-theme="light"] .book-card,
+:root[data-ui="liquid-glass"][data-theme="light"] .dashboard-card,
+:root[data-ui="liquid-glass"][data-theme="light"] .settings-panel,
+:root[data-ui="liquid-glass"][data-theme="light"] .glass-panel,
+:root[data-ui="liquid-glass"][data-theme="light"] .dialog-card {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.48));
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 14px 36px rgba(20, 18, 36, 0.1);
+}
+
+/* Floating Scroll-Aware Navbars (Desktop, Tablet & Mobile) */
+@media (min-width: 761px) {
+  .sidebar {
+    position: fixed !important;
+    top: 12px !important;
+    left: 50% !important;
+    width: min(calc(100% - 32px), 1180px) !important;
+    min-height: 58px !important;
+    border-radius: 22px !important;
+    transform: translateX(-50%) translateY(0) !important;
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease !important;
+    z-index: 30 !important;
+  }
+
+  .sidebar.nav-hidden {
+    transform: translateX(-50%) translateY(-140%) !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  .app-frame:not(.reader-frame) .page-content {
+    padding-top: 88px !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .app-frame.reader-frame .page-content {
+    padding: 0 !important;
+  }
+
+  .app-frame.reader-frame .reader-page {
+    height: 100dvh;
+    min-height: 100dvh;
+    margin: 0;
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+
+  .mobile-bottom-nav {
+    position: fixed !important;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+    left: 14px !important;
+    right: 14px !important;
+    width: auto !important;
+    border-radius: 24px !important;
+    transform: translateY(0) !important;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease !important;
+    z-index: 30 !important;
+  }
+
+  .mobile-bottom-nav.nav-hidden {
+    transform: translateY(145%) !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  .page-content {
+    padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(92px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+/* Floating Reader Topbar */
+.reader-topbar {
+  background: rgba(16, 14, 28, 0.78) !important;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+}
+
+.reader-topbar.nav-hidden {
+  transform: translateY(-110%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Interactive Card & Button Motion */
+:root[data-ui="liquid-glass"] .book-card {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+:root[data-ui="liquid-glass"] .book-card:hover {
+  transform: translateY(-4px) scale(1.012);
+  border-color: rgba(255, 255, 255, 0.38);
+}
+
+:root[data-motion="on"] .primary-button,
+:root[data-motion="on"] .secondary-button,
+:root[data-motion="on"] .icon-button,
+:root[data-motion="on"] .nav-link,
+:root[data-motion="on"] .chip {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+:root[data-motion="on"] .primary-button:active,
+:root[data-motion="on"] .secondary-button:active,
+:root[data-motion="on"] .icon-button:active,
+:root[data-ui="liquid-glass"] .book-card:active {
+  transform: scale(0.975);
+}
+
+@supports (backdrop-filter: url(#liquid-glass-refraction)) {
+  :root[data-ui="liquid-glass"] .liquid-refract {
+    -webkit-backdrop-filter: url(#liquid-glass-refraction) blur(16px) saturate(200%);
+    backdrop-filter: url(#liquid-glass-refraction) blur(16px) saturate(200%);
+  }
+}
+
+@keyframes pulseWave {
+  0% { transform: scale(0.85); opacity: 0.7; }
+  100% { transform: scale(1.75); opacity: 0; }
+}
+
+.splash-wave {
+  animation: pulseWave 1.9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}

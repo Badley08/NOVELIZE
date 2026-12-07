@@ -1,0 +1,114 @@
+.theme-options,
+.color-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.theme-option {
+  min-width: 75px;
+  min-height: 65px;
+  padding: 9px 11px;
+  display: grid;
+  place-items: center;
+  gap: 5px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 9px;
+  transition: transform 150ms ease, border-color 150ms ease;
+}
+
+.theme-option:hover {
+  transform: translateY(-2px);
+}
+
+.theme-option.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.theme-light {
+  color: #302B3D;
+  background: #FAFAF9;
+}
+
+.theme-sepia {
+  color: #433422;
+  background: #F4ECD8;
+}
+
+.theme-night {
+  color: #E4E4E7;
+  background: #121214;
+}
+
+.theme-dynamic {
+  color: #EDE9FE;
+  background: #1E1B2E;
+}
+
+.color-swatch {
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background: var(--swatch);
+}
+
+.color-swatch.active {
+  outline: 2px solid var(--swatch);
+  outline-offset: 3px;
+}
+
+.custom-color {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--app-muted);
+  font-size: 9px;
+}
+
+.custom-color input {
+  width: 27px;
+  height: 27px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.switch {
+  width: 37px;
+  height: 21px;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  border: 1px solid var(--app-border);
+  border-radius: 20px;
+  background: var(--app-raised);
+  transition: background 150ms ease;
+}
+
+.switch span {
+  width: 15px;
+  height: 15px;
+  display: block;
+  border-radius: 50%;
+  background: var(--app-muted);
+  transition: transform 170ms ease, background 170ms ease;
+}
+
+.switch.on {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.switch.on span {
+  transform: translateX(15px);
+  background: #fff;
+}

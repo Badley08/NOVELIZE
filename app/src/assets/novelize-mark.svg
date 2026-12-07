@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="nl-bg" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B5CF6" />
+      <stop offset="50%" stop-color="#6C5CE7" />
+      <stop offset="100%" stop-color="#00CEC9" />
+    </linearGradient>
+    <linearGradient id="nl-glass" x1="20" y1="16" x2="108" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.48" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.08" />
+    </linearGradient>
+    <linearGradient id="nl-wave" x1="36" y1="36" x2="92" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#C4B5FD" />
+    </linearGradient>
+  </defs>
+
+  <!-- Liquid Glass Rounded App Squircle -->
+  <rect x="8" y="8" width="112" height="112" rx="30" fill="url(#nl-bg)" />
+  <rect x="10" y="10" width="108" height="108" rx="28" fill="url(#nl-glass)" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2" />
+
+  <!-- Open Book Pages -->
+  <path d="M28 46C28 41.5817 31.5817 38 36 38H59C61.7614 38 64 40.2386 64 43V90C64 87.7909 61.7614 86 59 86H36C31.5817 86 28 82.4183 28 78V46Z" fill="#FFFFFF" fill-opacity="0.92" />
+  <path d="M100 46C100 41.5817 96.4183 38 92 38H69C66.2386 38 64 40.2386 64 43V90C64 87.7909 66.2386 86 69 86H92C96.4183 86 100 82.4183 100 78V46Z" fill="#EDE9FE" fill-opacity="0.88" />
+
+  <!-- Audio / Auto-Reading Soundwaves & Play Pulse -->
+  <path d="M40 54H54M40 63H52M40 72H49" stroke="#6C5CE7" stroke-width="3.5" stroke-linecap="round" />
+  <path d="M74 58V68M81 51V75M88 56V70" stroke="#00A8A3" stroke-width="4" stroke-linecap="round" />
+
+  <!-- Top Sound Halo -->
+  <path d="M48 27C57 20 71 20 80 27" stroke="url(#nl-wave)" stroke-width="3.5" stroke-linecap="round" />
+  <path d="M55 33C60.5 29 67.5 29 73 33" stroke="url(#nl-wave)" stroke-width="3" stroke-linecap="round" />
+</svg>

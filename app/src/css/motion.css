@@ -1,0 +1,33 @@
+@keyframes rise-in {
+  from { transform: translateY(9px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes book-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modal-enter {
+  from { transform: translateY(7px) scale(0.985); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes page-turn-next {
+  from { transform: rotateY(-7deg); opacity: 0.72; }
+  to { transform: rotateY(0); opacity: 1; }
+}
+
+@keyframes page-turn-prev {
+  from { transform: rotateY(7deg); opacity: 0.72; }
+  to { transform: rotateY(0); opacity: 1; }
+}

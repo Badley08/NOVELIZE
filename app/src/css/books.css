@@ -1,0 +1,378 @@
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.book-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 15px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, .06), transparent 55%),
+    color-mix(in srgb, var(--app-surface) 85%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .13), 0 10px 24px rgba(0, 0, 0, .14);
+  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.book-card:hover {
+  transform: perspective(900px) translateY(-2px) rotateX(.5deg);
+  border-color: color-mix(in srgb, var(--accent) 38%, var(--app-border));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 14px 28px rgba(4, 3, 10, .24);
+}
+
+.book-card.glass-surface::before {
+  opacity: .42;
+}
+
+.book-card.glass-surface::after {
+  border-radius: inherit;
+}
+
+.book-cover-button {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+
+.book-cover {
+  position: relative;
+  min-height: 165px;
+  padding: 19px 18px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  isolation: isolate;
+  color: white;
+  background: linear-gradient(145deg, rgba(162, 155, 254, .82), rgba(108, 92, 231, .28) 50%, #211d35 100%);
+}
+
+.book-cover.has-cover-img {
+  padding: 12px;
+  min-height: 195px;
+}
+
+.book-cover-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.book-cover.has-cover-img .cover-format {
+  position: relative;
+  z-index: 1;
+  background: rgba(12, 10, 22, 0.72);
+  backdrop-filter: blur(8px);
+}
+
+.cover-1 {
+  background: linear-gradient(145deg, rgba(0, 206, 201, .7), rgba(0, 206, 201, .2) 50%, #192e39 100%);
+}
+
+.cover-2 {
+  background: linear-gradient(145deg, rgba(255, 177, 66, .72), rgba(255, 177, 66, .17) 50%, #31261f 100%);
+}
+
+.cover-3 {
+  background: linear-gradient(145deg, rgba(255, 118, 117, .68), rgba(162, 155, 254, .18) 50%, #292234 100%);
+}
+
+.cover-lines {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  opacity: 0.27;
+  background:
+    radial-gradient(ellipse at 84% 8%, transparent 0 18%, rgba(255,255,255,.28) 18.2%, transparent 18.6% 25%, rgba(255,255,255,.2) 25.2%, transparent 25.6%),
+    linear-gradient(120deg, transparent 53%, rgba(0,0,0,.4));
+}
+
+.cover-icon {
+  margin-bottom: auto;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.cover-format {
+  position: absolute;
+  top: 17px;
+  right: 16px;
+  padding: 4px 7px;
+  color: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 5px;
+  font-size: 8px;
+  font-weight: 680;
+  letter-spacing: 0.8px;
+}
+
+.cover-title {
+  max-width: 230px;
+  display: -webkit-box;
+  overflow: hidden;
+  color: #fff;
+  font-family: Roboto, "Segoe UI", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.22;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.cover-author {
+  margin-top: 6px;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.book-card-body {
+  padding: 14px;
+}
+
+.book-card-top {
+  min-height: 47px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.book-title-block {
+  min-width: 0;
+  flex: 1;
+}
+
+.book-title-button {
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  color: var(--app-ink);
+  border: 0;
+  background: none;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.book-author {
+  margin: 4px 0 0;
+  overflow: hidden;
+  color: var(--app-muted);
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.favorite-button {
+  width: 31px;
+  height: 31px;
+}
+
+.favorite-button.favored {
+  color: var(--coral);
+}
+
+.book-meta {
+  margin: 7px 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--app-muted);
+  font-size: 9px;
+}
+
+.book-meta span:first-child,
+.bookmark-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.book-meta span:last-child {
+  color: var(--accent-light);
+  font-weight: 670;
+}
+
+.progress-track {
+  height: 3px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--app-muted) 20%, transparent);
+}
+
+.progress-track span {
+  height: 100%;
+  display: block;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width 350ms ease;
+}
+
+.book-card-actions {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.continue-link {
+  padding: 5px 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--accent-light);
+  border: 0;
+  background: transparent;
+  font-size: 10px;
+  font-weight: 660;
+}
+
+.delete-button {
+  width: 30px;
+  height: 30px;
+}
+
+.bookmarks-list {
+  margin-top: 11px;
+  padding-top: 7px;
+  border-top: 1px solid var(--app-border);
+}
+
+.bookmark-row {
+  width: 100%;
+  padding: 7px 1px;
+  overflow: hidden;
+  color: var(--app-muted);
+  border: 0;
+  background: transparent;
+  font-size: 9px;
+  text-align: left;
+}
+
+.bookmark-row span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bookmark-row:hover {
+  color: var(--accent-light);
+}
+
+.privacy-banner {
+  margin-top: 25px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid rgba(46, 213, 115, 0.15);
+  border-radius: 9px;
+  background: rgba(46, 213, 115, 0.045);
+}
+
+.privacy-banner-mark {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  color: var(--green);
+  border-radius: 8px;
+  background: rgba(46, 213, 115, 0.1);
+}
+
+.privacy-banner div {
+  display: grid;
+  gap: 4px;
+}
+
+.privacy-banner strong {
+  color: var(--app-ink);
+  font-size: 10px;
+}
+
+.privacy-banner div span {
+  color: var(--app-muted);
+  font-size: 9px;
+}
+
+.empty-filter {
+  min-height: 270px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed var(--app-border);
+  border-radius: 12px;
+  text-align: center;
+}
+
+.empty-filter-icon {
+  width: 52px;
+  height: 52px;
+  margin-bottom: 16px;
+  display: grid;
+  place-items: center;
+  color: var(--accent-light);
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  border-radius: 15px;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.empty-filter h2 {
+  margin: 0 0 7px;
+  color: var(--app-ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.empty-filter p {
+  margin: 0 0 15px;
+  color: var(--app-muted);
+  font-size: 10px;
+}
+
+.loading-state {
+  min-height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--app-muted);
+  font-size: 11px;
+}
+
+.loading-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--app-border);
+  border-top-color: var(--accent-light);
+  border-radius: 50%;
+  animation: spin 750ms linear infinite;
+}
+
+.app-footer {
+  min-height: 48px;
+  margin: 0 clamp(25px, 5vw, 72px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--app-border);
+  color: var(--app-muted);
+  font-size: 9px;
+}
+
+.app-footer a {
+  color: var(--accent-light);
+  text-decoration: none;
+}

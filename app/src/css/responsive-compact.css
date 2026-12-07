@@ -1,0 +1,9 @@
+@media (max-width: 380px) {
+  .reader-toolbar .reader-tool-button:nth-child(3) {
+    display: none;
+  }
+
+  .reader-book-title {
+    max-width: 128px;
+  }
+}

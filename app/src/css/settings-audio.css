@@ -1,0 +1,84 @@
+.audio-info {
+  width: fit-content;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--app-muted);
+  border: 1px solid var(--app-border);
+  border-radius: 7px;
+  background: var(--app-surface);
+  font-size: 9px;
+}
+
+.radio-card {
+  min-height: 54px;
+  padding: 9px 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
+  background: var(--app-surface);
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+
+.radio-card.selected {
+  border-color: color-mix(in srgb, var(--accent) 68%, var(--app-border));
+  background: color-mix(in srgb, var(--accent) 8%, var(--app-surface));
+}
+
+.radio-card input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.radio-indicator {
+  width: 15px;
+  height: 15px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border: 1px solid var(--app-muted);
+  border-radius: 50%;
+}
+
+.radio-card.selected .radio-indicator {
+  border: 4px solid var(--accent-light);
+}
+
+.radio-card > span:last-child {
+  display: grid;
+  gap: 4px;
+}
+
+.radio-card strong {
+  color: var(--app-ink);
+  font-size: 9px;
+}
+
+.radio-card small {
+  color: var(--app-muted);
+  font-size: 8px;
+}
+
+.feature-note {
+  margin-top: 15px;
+  padding: 11px;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: var(--accent-light);
+  border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--accent) 5%, transparent);
+}
+
+.feature-note p {
+  margin: 0;
+  color: var(--app-muted);
+  font-size: 9px;
+  line-height: 1.6;
+}
