@@ -1,0 +1,70 @@
+name: Android Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platforms;android-37'
+
+      - name: Install web dependencies and build
+        working-directory: app
+        run: |
+          npm ci
+          npm run build
+          npx cap sync android
+
+      - name: Restore temporary signing key
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.NOVELIZE_BUILD_KEYSTORE_BASE64 }}
+        run: |
+          set -euo pipefail
+          test -n "$ANDROID_KEYSTORE_BASE64"
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/novelize-upload.jks"
+
+      - name: Build signed APK
+        working-directory: app/android
+        env:
+          ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/novelize-upload.jks
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.NOVELIZE_BUILD_STORE_PASSWORD }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.NOVELIZE_BUILD_KEY_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.NOVELIZE_BUILD_KEY_ALIAS }}
+        run: ./gradlew --no-daemon assembleRelease
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NoveLize-v2.2.0-release
+          path: app/android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Remove temporary signing key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/novelize-upload.jks"
